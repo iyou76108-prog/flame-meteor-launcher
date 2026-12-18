@@ -1,0 +1,44 @@
+{
+  "profileId": "flame-meteor-1.21.11",
+  "displayName": "Flame Meteor",
+  "minecraft": {
+    "version": "1.21.11",
+    "java": {
+      "minimumMajorVersion": 21
+    }
+  },
+  "loader": {
+    "type": "fabric",
+    "minimumVersion": "0.18.2"
+  },
+  "mods": [
+    {
+      "id": "meteor-client",
+      "displayName": "Meteor Client",
+      "version": "1.21.11-82",
+      "fileName": "meteor-client-1.21.11-82.jar",
+      "required": true,
+      "sha256": "d4f711420ed6a096041eb8e1f012ddd59fa376b7424f4c39b45eca41429dc74f",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "fabric-api",
+      "displayName": "Fabric API",
+      "version": "0.141.6+1.21.11",
+      "fileName": "fabric-api-0.141.6-1.21.11.jar",
+      "required": true,
+      "sha256": "bdff7fd7e220085cfad2ff9b1f40dde6534ae0b96cf378f97a374bc54cb9ed0f",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "baritone",
+      "displayName": "Baritone",
+      "version": "1.15.0-4-g67ba6869",
+      "fileName": "baritone-api-fabric-1.15.0-4-g67ba6869.jar",
+      "required": true,
+      "sha256": "3531b2066a78e4b54312100195e81d70641d3d5a33f82438c54cab78778da7b4",
+      "license": "LGPL-3.0"
+    }
+  ],
+  "notes": "Pinned from the three JAR files supplied in the project conversation. Required mods must be present in the managed profile and restored if missing or modified."
+}
