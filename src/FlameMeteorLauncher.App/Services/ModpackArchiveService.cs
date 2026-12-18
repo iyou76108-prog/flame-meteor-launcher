@@ -16,8 +16,8 @@ public static class ModpackArchiveService
 
     /// <summary>
     /// Imports only the exact required JAR names listed by modpack.json.
-    /// Each imported file is SHA-256 verified before it replaces the previous local source.
-    /// Archive entry paths are never used as destination paths.
+    /// All files are SHA-256 verified in a staging folder before any existing
+    /// user mod source is replaced. Archive entry paths are never used as destination paths.
     /// </summary>
     public static async Task<IReadOnlyList<ImportedModFile>> ImportAsync(
         string archivePath,
@@ -61,25 +61,30 @@ public static class ModpackArchiveService
                         : $"В архиве найдено несколько файлов с именем {mod.FileName}.");
             }
 
+            if (matches[0].Length <= 0 || matches[0].Length > 50 * 1024 * 1024)
+                throw new InvalidDataException(
+                    $"Недопустимый размер файла {mod.FileName} в архиве.");
+
             selectedEntries.Add((mod, matches[0]));
         }
 
-        Directory.CreateDirectory(SettingsService.ModSourcesDirectory);
-        var imported = new List<ImportedModFile>();
+        Directory.CreateDirectory(SettingsService.SettingsDirectory);
+        var stagingDirectory = Path.Combine(
+            SettingsService.SettingsDirectory,
+            "mod-import-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(stagingDirectory);
 
-        foreach (var (mod, entry) in selectedEntries)
+        try
         {
-            cancellationToken.ThrowIfCancellationRequested();
-
-            var destinationPath = Path.Combine(
-                SettingsService.ModSourcesDirectory, mod.FileName);
-            var temporaryPath = destinationPath + ".importing";
-
-            try
+            // Validate every incoming JAR before replacing the installed source set.
+            foreach (var (mod, entry) in selectedEntries)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                var temporaryPath = Path.Combine(stagingDirectory, mod.FileName);
                 await using (var input = entry.Open())
                 await using (var output = new FileStream(
-                    temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None,
+                    temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None,
                     bufferSize: 1024 * 64, useAsync: true))
                 {
                     await input.CopyToAsync(output, cancellationToken);
@@ -92,19 +97,30 @@ public static class ModpackArchiveService
                         $"SHA-256 файла {mod.FileName} не совпадает с закреплённой версией. " +
                         "Архив может содержать другую версию или повреждённый файл.");
                 }
+            }
 
-                File.Move(temporaryPath, destinationPath, overwrite: true);
+            Directory.CreateDirectory(SettingsService.ModSourcesDirectory);
+            var imported = new List<ImportedModFile>();
+
+            foreach (var (mod, _) in selectedEntries)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var stagedFile = Path.Combine(stagingDirectory, mod.FileName);
+                var destinationFile = Path.Combine(
+                    SettingsService.ModSourcesDirectory, mod.FileName);
+
+                File.Move(stagedFile, destinationFile, overwrite: true);
                 imported.Add(new ImportedModFile(
                     mod.DisplayName, mod.Version, mod.FileName));
             }
-            finally
-            {
-                if (File.Exists(temporaryPath))
-                    File.Delete(temporaryPath);
-            }
-        }
 
-        return imported;
+            return imported;
+        }
+        finally
+        {
+            if (Directory.Exists(stagingDirectory))
+                Directory.Delete(stagingDirectory, recursive: true);
+        }
     }
 
     private static void ValidateModDefinition(ModDefinition mod)
