@@ -220,7 +220,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="ϟ" Foreground="#FFFF713B" FontSize="20"
                                FontWeight="Bold" Margin="0,0,10,0"/>
-                    <TextBlock Text="Твоя игра. Твои правила."
+                    <TextBlock x:Name="PageTitle" Text="Твоя игра. Твои правила."
                                Foreground="#AAB1BE" FontSize="13"
                                VerticalAlignment="Center"/>
                 </StackPanel>
