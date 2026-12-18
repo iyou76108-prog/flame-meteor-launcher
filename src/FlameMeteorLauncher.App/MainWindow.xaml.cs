@@ -315,7 +315,7 @@ public partial class MainWindow : Window
             if (release is null)
             {
                 MessageBox.Show(this,
-                    "Пока нет опубликованных GitHub Releases. Проверка обновлений уже подключена; релизы появятся после публикации версии.",
+                    "Пока нет опубликованных GitHub Releases. Проверка обновлений подключена; релизы появятся после публикации версии.",
                     "Flame Meteor — обновления",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -328,15 +328,30 @@ public partial class MainWindow : Window
                 Version.TryParse(latestText, out var latest) &&
                 latest > current)
             {
+                if (string.IsNullOrWhiteSpace(release.AssetUrl))
+                {
+                    var open = MessageBox.Show(this,
+                        "Найдена версия " + release.TagName + ", но Windows ZIP ещё не прикреплён. Открыть страницу релиза?",
+                        "Flame Meteor — доступно обновление",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Information);
+                    if (open == MessageBoxResult.Yes)
+                        UpdateService.OpenReleasePage(release.PageUrl);
+                    return;
+                }
+
                 var answer = MessageBox.Show(this,
                     "Найдена новая версия: " + release.TagName +
-                    "\nТекущая версия: " + currentText +
-                    "\n\nОткрыть страницу загрузки?",
+                    "\\nТекущая версия: " + currentText +
+                    "\\n\\nСкачать обновление и заменить файлы после закрытия лаунчера?",
                     "Flame Meteor — доступно обновление",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Information);
                 if (answer == MessageBoxResult.Yes)
-                    UpdateService.OpenReleasePage(release.PageUrl);
+                {
+                    await _updateService.StartUpdateAsync(release);
+                    Application.Current.Shutdown();
+                }
             }
             else
             {
