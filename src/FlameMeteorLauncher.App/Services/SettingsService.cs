@@ -17,6 +17,7 @@ public static class SettingsService
         "FlameMeteorLauncher");
 
     public static string SettingsPath => Path.Combine(SettingsDirectory, "settings.json");
+    public static string ModSourcesDirectory => Path.Combine(SettingsDirectory, "mod-sources");
 
     public static LauncherSettings Load()
     {
