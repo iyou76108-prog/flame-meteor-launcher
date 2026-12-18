@@ -5,6 +5,13 @@
 *.user
 *.suo
 
+# Published app packages
+/publish/
+/installer-output/
+/FlameMeteorLauncher-win-x64.zip
+*.msi
+*.exe
+
 # Local-only mod binaries: do not publish third-party JARs by accident
 /assets/mods/*.jar
 
