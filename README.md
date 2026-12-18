@@ -25,7 +25,7 @@ All three JAR files were inspected directly. Their mod metadata and SHA-256 dige
 - GitHub latest-release checker and portable ZIP update helper.
 - Windows x64 self-contained publish artifact workflow and tagged release workflow.
 
-The Microsoft Client ID must be configured by the project owner. The three uploaded third-party JARs are not committed to this public repository; see below. The Microsoft token is currently kept in memory only, so the player signs in again after restarting the launcher.
+The Microsoft Client ID must be configured by the project owner. MSAL's token cache is stored encrypted with Windows DPAPI for the current Windows user; the launcher never writes the Microsoft password or raw tokens to disk. The Sign out action clears this local cache. The three uploaded third-party JARs are not committed to this public repository; see below.
 
 ## Local development
 
@@ -68,7 +68,7 @@ Logs are written to:
 dotnet publish .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true --output .\publish
 ~~~
 
-A push to main also triggers GitHub Actions and uploads a FlameMeteorLauncher-win-x64 build artifact. To publish an update, create and push a tag such as v0.2.0; the workflow creates a GitHub Release with the Windows ZIP. The in-app updater looks for that asset.
+A push to main triggers GitHub Actions and publishes a self-contained Windows ZIP plus an Inno Setup installer EXE as build artifacts. To publish an update, create and push a tag such as v0.2.0; the workflow creates a GitHub Release with both packages. The in-app updater downloads the ZIP asset, replaces application files after the launcher closes, and restarts the app.
 
 ## Third-party JAR files
 
