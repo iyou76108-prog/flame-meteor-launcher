@@ -545,6 +545,28 @@
                                          Background="#202633"
                                          Foreground="White"
                                          BorderBrush="#343B49"/>
+                                <TextBlock Text="JAVA 21+ (НЕОБЯЗАТЕЛЬНО)"
+                                           Foreground="#FF8A55" FontSize="10"
+                                           FontWeight="Bold"/>
+                                <Grid Margin="0,8,0,18">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="JavaPathTextBox"
+                                             Padding="9"
+                                             Background="#202633"
+                                             Foreground="White"
+                                             BorderBrush="#343B49"/>
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Content="ОБЗОР…"
+                                            Margin="8,0,0,0"
+                                            Click="BrowseJavaButton_Click"/>
+                                </Grid>
+                                <TextBlock Text="Оставь пустым для автоматического поиска или установки Temurin Java 21."
+                                           Foreground="#929BAC" FontSize="11"
+                                           TextWrapping="Wrap" Margin="0,0,0,18"/>
                                 <TextBlock Text="MICROSOFT CLIENT ID"
                                            Foreground="#FF8A55" FontSize="10"
                                            FontWeight="Bold"/>
