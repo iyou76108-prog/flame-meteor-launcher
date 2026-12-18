@@ -1,4 +1,5 @@
 using System.IO;
+using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -112,6 +113,8 @@ public static class ModpackInstaller
                 }
             }
 
+            RemoveOlderDuplicates(targetModsDirectory, destinationPath, mod.Id);
+
             results.Add(new ModInstallResult(
                 mod.DisplayName,
                 mod.Version,
@@ -119,6 +122,49 @@ public static class ModpackInstaller
         }
 
         return results;
+    }
+
+    private static void RemoveOlderDuplicates(
+        string modsDirectory,
+        string expectedFilePath,
+        string requiredModId)
+    {
+        foreach (var candidate in Directory.EnumerateFiles(modsDirectory, "*.jar"))
+        {
+            if (string.Equals(candidate, expectedFilePath, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            try
+            {
+                using var archive = ZipFile.OpenRead(candidate);
+                var metadata = archive.GetEntry("fabric.mod.json");
+                if (metadata is null)
+                    continue;
+
+                using var stream = metadata.Open();
+                using var json = JsonDocument.Parse(stream);
+                if (!json.RootElement.TryGetProperty("id", out var idNode) ||
+                    idNode.ValueKind != JsonValueKind.String ||
+                    !string.Equals(idNode.GetString(), requiredModId, StringComparison.Ordinal))
+                    continue;
+
+                // Only remove another JAR carrying the same pinned mandatory mod ID.
+                // Unrelated optional mods are left untouched.
+                File.Delete(candidate);
+            }
+            catch (InvalidDataException)
+            {
+                // Leave unrelated or malformed user JARs untouched.
+            }
+            catch (JsonException)
+            {
+                // Leave JARs without readable Fabric metadata untouched.
+            }
+            catch (IOException)
+            {
+                // A locked JAR is left in place; the launcher reports/repairs on the next pass.
+            }
+        }
     }
 
     private static async Task<string> ComputeSha256Async(
