@@ -2,17 +2,19 @@
 
 ## Milestone 1 — Desktop shell
 - [x] WPF project scaffold
-- [x] Dark Flame Meteor theme
+- [x] Dark Flame Meteor theme and second dashboard layout iteration
 - [x] Home, versions, mods, account, and settings navigation
 - [x] Pin Minecraft 1.21.11 and the supplied mod profile
-- [ ] Iterate on the visual design with user feedback
+- [x] Add a Windows CI build workflow
+- [ ] Continue UI iterations based on user feedback
 
 ## Milestone 2 — Managed modpack
-- [ ] Read and validate config/modpack.json
-- [ ] Verify local JAR SHA-256 hashes
-- [ ] Create a dedicated Flame Meteor game directory
-- [ ] Restore required mods if missing or modified
-- [ ] Keep optional third-party mods separate from mandatory mods
+- [x] Read the pinned modpack JSON
+- [x] Verify local JAR SHA-256 hashes
+- [x] Create a dedicated Flame Meteor game directory
+- [x] Restore required mods if missing or modified
+- [ ] Add a safe update mechanism for newer approved mod versions
+- [ ] Add optional mods without allowing required mods to be removed
 
 ## Milestone 3 — Minecraft installation
 - [ ] Read Mojang's official version manifest
