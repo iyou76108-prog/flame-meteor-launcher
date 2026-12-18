@@ -62,7 +62,7 @@ Logs are written to:
 ## Building a portable Windows app
 
 ~~~powershell
-dotnet publish .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true --output .\publish
+dotnet publish .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true --output .\publish
 ~~~
 
 A push to main triggers GitHub Actions and publishes a self-contained Windows ZIP plus an Inno Setup installer EXE as build artifacts. To publish an update, create and push a tag such as v0.2.0; the workflow creates a GitHub Release with both packages. The in-app updater downloads the ZIP asset, replaces application files after the launcher closes, and restarts the app.
