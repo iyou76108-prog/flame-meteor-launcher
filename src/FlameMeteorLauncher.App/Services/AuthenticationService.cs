@@ -129,11 +129,20 @@ public sealed class AuthenticationService : IDisposable
         }
 
         using var entitlements = JsonDocument.Parse(entitlementBody);
-        if (!entitlements.RootElement.TryGetProperty("items", out var items) ||
-            items.ValueKind != JsonValueKind.Array || items.GetArrayLength() == 0)
+        var itemNames = entitlements.RootElement.TryGetProperty("items", out var items) &&
+                        items.ValueKind == JsonValueKind.Array
+            ? items.EnumerateArray()
+                .Select(item => OptionalString(item, "name"))
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .ToHashSet(StringComparer.Ordinal)
+            : new HashSet<string>(StringComparer.Ordinal);
+
+        if (!itemNames.Contains("game_minecraft") ||
+            !itemNames.Contains("product_minecraft"))
         {
             throw new InvalidOperationException(
-                "У этого Microsoft-аккаунта не найдена лицензия Minecraft Java Edition (Minecraft entitlement).");
+                "В Microsoft-аккаунте не найдено право на Minecraft Java Edition. " +
+                "Проверь, что игра приобретена и открыта в официальном лаунчере хотя бы один раз.");
         }
 
         using var profileRequest = new HttpRequestMessage(
