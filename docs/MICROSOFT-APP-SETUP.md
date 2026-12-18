@@ -22,7 +22,7 @@ Flame Meteor uses MSAL's OAuth 2.0 Device Code Flow for a desktop public client.
 5. Open **Аккаунт** and press **ВОЙТИ ЧЕРЕЗ MICROSOFT**.
 6. Follow the link and one-time code shown by the launcher at https://microsoft.com/devicelogin.
 
-The user enters their password only on Microsoft's sign-in page. The launcher does not request the Microsoft password and does not need a Client Secret. The initial implementation keeps the Minecraft access token only in process memory; sign in again after restarting the launcher.
+The user enters their password only on Microsoft's sign-in page. The launcher does not request the Microsoft password and does not need a Client Secret. MSAL stores its token cache encrypted with Windows DPAPI for the current Windows user. The launcher uses silent token acquisition on the next sign-in; the **ВЫЙТИ ИЗ АККАУНТА** button clears the local encrypted cache.
 
 ## Important
 
