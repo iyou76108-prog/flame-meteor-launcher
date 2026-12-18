@@ -2,34 +2,40 @@
 
 ## Milestone 1 — Desktop shell
 - [x] WPF project scaffold
-- [x] Dark Flame Meteor theme and second dashboard layout iteration
-- [x] Home, versions, mods, account, and settings navigation
-- [x] Pin Minecraft 1.21.11 and the supplied mod profile
-- [x] Add a Windows CI build workflow
-- [ ] Continue UI iterations based on user feedback
+- [x] Dark Flame Meteor dashboard and navigation
+- [x] Home, Versions, Mods, Account, and Settings pages
+- [ ] Continue UI iterations based on owner feedback
 
 ## Milestone 2 — Managed modpack
-- [x] Read the pinned modpack JSON
-- [x] Verify local JAR SHA-256 hashes
-- [x] Create a dedicated Flame Meteor game directory
-- [x] Restore required mods if missing or modified
-- [ ] Add a safe update mechanism for newer approved mod versions
-- [ ] Add optional mods without allowing required mods to be removed
+- [x] Pin exact uploaded mod metadata and SHA-256 digests
+- [x] Verify local mod JAR files
+- [x] Copy/repair required mods into a dedicated game profile
+- [ ] Add a configured official distribution source for the three JAR files
+- [ ] Add safe mod update mechanism
 
 ## Milestone 3 — Minecraft installation
-- [ ] Read Mojang's official version manifest
-- [ ] Install Minecraft 1.21.11 assets and libraries
-- [ ] Install compatible Fabric Loader (minimum 0.18.2)
-- [ ] Locate or provision Java 21
+- [x] Read Mojang's official version manifest
+- [x] Download the Minecraft client JAR
+- [x] Download libraries and Windows native libraries
+- [x] Download asset index and asset objects with SHA-1 verification
+- [x] Detect or provision Eclipse Temurin Java 21
+- [x] Install compatible Fabric Loader through its headless installer
+- [ ] Exercise the full installation against a clean Windows machine
 
 ## Milestone 4 — Account and launch
-- [ ] Microsoft account sign-in using the official device-code flow
-- [ ] Validate Minecraft ownership/profile
-- [ ] Build the launch classpath and arguments from official metadata
-- [ ] Launch and capture game output/logs
+- [x] Microsoft Device Code sign-in scaffold using MSAL
+- [x] Xbox Live / XSTS / Minecraft Services exchange
+- [x] Check Minecraft entitlement and player profile
+- [x] Build JVM and game arguments from version metadata
+- [x] Launch Minecraft process and write stdout/stderr log
+- [ ] Validate an end-to-end launch with a real Microsoft account and clean installation
+- [ ] Persist MSAL token cache securely across application restarts
 
-## Milestone 5 — Release
-- [ ] Settings for memory and game directory
-- [ ] Error reporting and repair workflow
-- [ ] Package a Windows installer / self-contained app
-- [ ] Publish releases and update channel
+## Milestone 5 — Settings and release
+- [x] Memory and game-directory settings
+- [x] Windows self-contained publish workflow
+- [x] Latest-release check and update helper
+- [x] GitHub Release workflow for version tags
+- [ ] Add installer / uninstaller
+- [ ] Sign Windows binaries
+- [ ] Publish first tagged release and test in-app update
