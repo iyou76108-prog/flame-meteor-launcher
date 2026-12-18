@@ -19,7 +19,9 @@
       "fileName": "meteor-client-1.21.11-82.jar",
       "required": true,
       "sha256": "d4f711420ed6a096041eb8e1f012ddd59fa376b7424f4c39b45eca41429dc74f",
-      "license": "GPL-3.0"
+      "license": "GPL-3.0",
+      "minimumFabricLoader": "0.18.2",
+      "minimumJava": 21
     },
     {
       "id": "fabric-api",
@@ -28,7 +30,9 @@
       "fileName": "fabric-api-0.141.6-1.21.11.jar",
       "required": true,
       "sha256": "bdff7fd7e220085cfad2ff9b1f40dde6534ae0b96cf378f97a374bc54cb9ed0f",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "minimumFabricLoader": "0.17.3",
+      "minimumJava": 21
     },
     {
       "id": "baritone",
@@ -37,8 +41,10 @@
       "fileName": "baritone-api-fabric-1.15.0-4-g67ba6869.jar",
       "required": true,
       "sha256": "3531b2066a78e4b54312100195e81d70641d3d5a33f82438c54cab78778da7b4",
-      "license": "LGPL-3.0"
+      "license": "LGPL-3.0",
+      "minimumFabricLoader": "0.14.22",
+      "minimumJava": 21
     }
   ],
-  "notes": "Pinned from the three JAR files supplied in the project conversation. Required mods must be present in the managed profile and restored if missing or modified."
+  "notes": "Versions, dependency metadata, licenses, and SHA-256 digests were read from the exact JAR files supplied by the user. The profile uses the highest shared requirements: Minecraft 1.21.11, Java 21+, Fabric Loader 0.18.2+."
 }
