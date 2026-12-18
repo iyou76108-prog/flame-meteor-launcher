@@ -21,7 +21,7 @@
             <Setter Property="Padding" Value="16,13"/>
             <Setter Property="Margin" Value="0,3,0,3"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Template>
+            <Setter Property="Template"><Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Surface"
                             Background="{TemplateBinding Background}"
@@ -36,7 +36,7 @@
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
-            </Template>
+            </Setter.Value></Setter>
         </Style>
 
         <Style x:Key="PrimaryButton" TargetType="Button">
@@ -47,7 +47,7 @@
             <Setter Property="Padding" Value="28,15"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Template>
+            <Setter Property="Template"><Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Surface"
                             Background="{TemplateBinding Background}"
@@ -65,7 +65,7 @@
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
-            </Template>
+            </Setter.Value></Setter>
         </Style>
 
         <Style x:Key="Panel" TargetType="Border">
