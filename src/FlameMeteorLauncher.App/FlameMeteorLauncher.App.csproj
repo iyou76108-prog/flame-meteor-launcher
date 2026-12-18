@@ -12,4 +12,14 @@
     <Version>0.1.0</Version>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="..\..\config\modpack.json"
+          Link="config\modpack.json"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\assets\mods\*.jar"
+          Link="assets\mods\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\..\assets\mods')" />
+  </ItemGroup>
+
 </Project>
