@@ -110,9 +110,11 @@ public partial class MainWindow : Window
 
         _busy = true;
         SetBusyState(true);
+        InstallProgressBar.Value = 0;
         var progress = new Progress<InstallProgress>(item =>
         {
             InstallStatusText.Text = item.Detail;
+            InstallProgressBar.Value = item.Percentage;
         });
 
         try
