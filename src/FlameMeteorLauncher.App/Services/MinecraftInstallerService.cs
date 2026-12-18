@@ -153,7 +153,7 @@ public sealed class MinecraftInstallerService
 
     private static bool Matches(JsonElement rule)
     {
-        if (rule.TryGetProperty("os", out var os)) { if (GetString(os, "name") is { } name && name != "windows") return false; if (GetString(os, "arch") is { } arch && arch is not "x86_64" and not "amd64" and not "x86") return false; if (GetString(os, "version") is { } regex && !System.Text.RegularExpressions.Regex.IsMatch(Environment.OSVersion.VersionString, regex, System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false; }
+        if (rule.TryGetProperty("os", out var os)) { if (GetString(os, "name") is { } name && name != "windows") return false; if (GetString(os, "arch") is { } arch && arch is not "x86_64" and not "amd64") return false; if (GetString(os, "version") is { } regex && !System.Text.RegularExpressions.Regex.IsMatch(Environment.OSVersion.Version.ToString(), regex, System.Text.RegularExpressions.RegexOptions.IgnoreCase)) return false; }
         if (rule.TryGetProperty("features", out var features)) foreach (var feature in features.EnumerateObject()) if (feature.Value.ValueKind == JsonValueKind.True) return false;
         return true;
     }
