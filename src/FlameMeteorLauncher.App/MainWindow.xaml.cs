@@ -32,6 +32,7 @@ public partial class MainWindow : Window
     private void LoadSettingsIntoControls()
     {
         GameDirectoryTextBox.Text = _settings.GameDirectory;
+        JavaPathTextBox.Text = _settings.JavaPath;
         ClientIdTextBox.Text = _settings.MicrosoftClientId;
 
         var selected = MemoryComboBox.Items
@@ -50,6 +51,9 @@ public partial class MainWindow : Window
                 throw new InvalidOperationException("Укажи папку для игрового профиля.");
 
             _settings.GameDirectory = Path.GetFullPath(directory);
+            _settings.JavaPath = JavaPathTextBox.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(_settings.JavaPath))
+                _settings.JavaPath = Path.GetFullPath(_settings.JavaPath);
             _settings.MicrosoftClientId = ClientIdTextBox.Text.Trim();
 
             var memoryText = (MemoryComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString();
@@ -122,8 +126,9 @@ public partial class MainWindow : Window
         {
             Directory.CreateDirectory(_settings.GameDirectory);
             InstallStatusText.Text = "Проверяем Java 21…";
-            var javaPath = await _javaRuntime.EnsureJava21Async(
-                _settings.GameDirectory, progress);
+            var javaPath = string.IsNullOrWhiteSpace(_settings.JavaPath)
+                ? await _javaRuntime.EnsureJava21Async(_settings.GameDirectory, progress)
+                : await _javaRuntime.ValidateJavaPathAsync(_settings.JavaPath);
 
             var profile = await _minecraftInstaller.InstallAsync(
                 _settings.GameDirectory, javaPath, progress);
@@ -337,6 +342,20 @@ public partial class MainWindow : Window
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
+    }
+
+    private void BrowseJavaButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Выбери Java 21 или новее",
+            Filter = "Java executable (java.exe)|java.exe|Все файлы (*.*)|*.*",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+
+        if (dialog.ShowDialog(this) == true)
+            JavaPathTextBox.Text = dialog.FileName;
     }
 
     private void SaveSettingsButton_Click(object sender, RoutedEventArgs e)
