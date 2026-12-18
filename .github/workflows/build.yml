@@ -37,7 +37,7 @@ jobs:
         run: dotnet build .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release -p:Version=${{ steps.app_version.outputs.version }}
 
       - name: Publish self-contained Windows x64 app
-        run: dotnet publish .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:Version=${{ steps.app_version.outputs.version }} -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true --output .\publish
+        run: dotnet publish .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:Version=${{ steps.app_version.outputs.version }} -p:PublishSingleFile=true --output .\publish
 
       - name: Package portable launcher
         shell: pwsh
