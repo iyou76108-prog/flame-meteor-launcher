@@ -246,7 +246,16 @@ public sealed class MinecraftLaunchService
             if (rule.TryGetProperty("os", out os) &&
                 os.TryGetProperty("arch", out var arch) &&
                 arch.GetString() is { } archName &&
-                archName is not "x86_64" and not "amd64" and not "x86")
+                archName is not "x86_64" and not "amd64")
+                continue;
+
+            if (rule.TryGetProperty("os", out os) &&
+                os.TryGetProperty("version", out var version) &&
+                version.GetString() is { } regex &&
+                !System.Text.RegularExpressions.Regex.IsMatch(
+                    Environment.OSVersion.Version.ToString(),
+                    regex,
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                 continue;
 
             if (rule.TryGetProperty("features", out var features) &&
