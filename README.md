@@ -14,7 +14,7 @@ All three JAR files were inspected directly. Their mod metadata and SHA-256 dige
 ## Implemented
 
 - Dark WPF desktop UI with Home, Versions, Mods, Account, and Settings sections.
-- Local launcher settings for game directory, memory, and Microsoft Client ID.
+- Local launcher settings for game directory, memory, optional Java 21 executable, and Microsoft Client ID.
 - Microsoft Device Code sign-in through MSAL, Xbox Live, XSTS, and Minecraft Services.
 - Minecraft entitlement/profile checks before a user session is accepted.
 - Official Mojang version manifest and client download.
