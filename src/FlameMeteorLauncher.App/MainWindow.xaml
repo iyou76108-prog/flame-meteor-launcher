@@ -564,14 +564,25 @@
                 </ScrollViewer>
             </Grid>
 
-            <Grid Grid.Row="2">
+            <Grid Grid.Row="2" Margin="0,1,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="4"/>
+                </Grid.RowDefinitions>
                 <TextBlock x:Name="InstallStatusText"
                            Text="FLAME METEOR LAUNCHER  •  v0.1.0"
-                           FontSize="10" Foreground="#636D7E"
+                           FontSize="10" Foreground="#8A93A3"
                            VerticalAlignment="Center"/>
                 <TextBlock Text="Независимый проект"
                            FontSize="10" Foreground="#636D7E"
                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="InstallProgressBar"
+                             Grid.Row="1"
+                             Minimum="0" Maximum="100" Value="0"
+                             Height="3"
+                             Background="#202633"
+                             Foreground="#FFFF642E"
+                             BorderThickness="0"/>
             </Grid>
         </Grid>
     </Grid>
