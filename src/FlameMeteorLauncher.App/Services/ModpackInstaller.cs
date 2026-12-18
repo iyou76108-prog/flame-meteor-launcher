@@ -19,7 +19,8 @@ public static class ModpackInstaller
     {
         var baseDirectory = AppContext.BaseDirectory;
         var configPath = Path.Combine(baseDirectory, "config", "modpack.json");
-        var sourceDirectory = Path.Combine(baseDirectory, "assets", "mods");
+        var bundledSourceDirectory = Path.Combine(baseDirectory, "assets", "mods");
+        var userSourceDirectory = SettingsService.ModSourcesDirectory;
 
         if (!File.Exists(configPath))
         {
@@ -65,13 +66,15 @@ public static class ModpackInstaller
                 throw new InvalidDataException($"Некорректная SHA-256 контрольная сумма для {mod.DisplayName}.");
             }
 
-            var sourcePath = Path.Combine(sourceDirectory, mod.FileName);
+            var userSourcePath = Path.Combine(userSourceDirectory, mod.FileName);
+            var bundledSourcePath = Path.Combine(bundledSourceDirectory, mod.FileName);
+            var sourcePath = File.Exists(userSourcePath) ? userSourcePath : bundledSourcePath;
             if (!File.Exists(sourcePath))
             {
                 throw new FileNotFoundException(
                     $"Не найден файл {mod.FileName}.\n\n" +
-                    "Положи три исходных JAR-файла в папку assets/mods проекта, " +
-                    "затем пересобери лаунчер. Файлы намеренно не хранятся в публичном GitHub-репозитории.",
+                    "Открой вкладку «Моды» и импортируй архив FlameMeteor-local-mods.zip. " +
+                    "Также можно поместить исходные JAR-файлы в папку assets/mods проекта.",
                     sourcePath);
             }
 
