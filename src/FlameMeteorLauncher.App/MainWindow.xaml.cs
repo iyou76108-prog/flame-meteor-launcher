@@ -34,6 +34,7 @@ public partial class MainWindow : Window
         GameDirectoryTextBox.Text = _settings.GameDirectory;
         JavaPathTextBox.Text = _settings.JavaPath;
         ClientIdTextBox.Text = _settings.MicrosoftClientId;
+        OfflinePlayerNameTextBox.Text = _settings.OfflinePlayerName;
 
         var selected = MemoryComboBox.Items
             .OfType<ComboBoxItem>()
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
             if (!string.IsNullOrWhiteSpace(_settings.JavaPath))
                 _settings.JavaPath = Path.GetFullPath(_settings.JavaPath);
             _settings.MicrosoftClientId = ClientIdTextBox.Text.Trim();
+            _settings.OfflinePlayerName = OfflinePlayerNameTextBox.Text.Trim();
 
             var memoryText = (MemoryComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString();
             if (!int.TryParse(memoryText, out var memoryMb))
@@ -88,7 +90,7 @@ public partial class MainWindow : Window
         {
             Navigate("Account");
             MessageBox.Show(this,
-                "Сначала войди через Microsoft в разделе «Аккаунт».",
+                "Сначала выбери локальный ник или войди через Microsoft в разделе «Аккаунт».",
                 "Flame Meteor",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
@@ -188,6 +190,7 @@ public partial class MainWindow : Window
     private void SetBusyState(bool busy)
     {
         AccountLoginButton.IsEnabled = !busy;
+        OfflineLoginButton.IsEnabled = !busy;
         AccountLogoutButton.IsEnabled = !busy && _session is not null;
         InstallStatusText.Opacity = busy ? 1.0 : 0.85;
     }
@@ -252,12 +255,40 @@ public partial class MainWindow : Window
         }
     }
 
+    private void SignInOfflineButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) return;
+
+        try
+        {
+            if (!SaveSettingsFromControls()) return;
+            _session = MinecraftSession.CreateOffline(_settings.OfflinePlayerName);
+            UpdateAccountUi();
+            InstallStatusText.Text = "Выбран локальный профиль " + _session.PlayerName + ".";
+            MessageBox.Show(this,
+                "Локальный профиль готов.\n\nИгрок: " + _session.PlayerName +
+                "\nUUID: " + _session.Uuid +
+                "\n\nОн подходит для одиночной игры и серверов с offline-mode. " +
+                "Серверы с online-mode=true требуют Microsoft-аккаунт с лицензией.",
+                "Flame Meteor — локальный профиль",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message,
+                "Не удалось создать локальный профиль",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
+    }
+
     private void SignOutButton_Click(object sender, RoutedEventArgs e)
     {
         _session = null;
         _authentication.ClearCachedSignIn();
         UpdateAccountUi();
-        InstallStatusText.Text = "Локальный вход выполнен. Кэш Microsoft очищен.";
+        InstallStatusText.Text = "Профиль закрыт. Кэш Microsoft очищен.";
     }
 
     private void UpdateAccountUi()
@@ -269,9 +300,16 @@ public partial class MainWindow : Window
             AccountLoginButton.Visibility = Visibility.Visible;
             AccountLogoutButton.Visibility = Visibility.Collapsed;
         }
+        else if (_session.IsOffline)
+        {
+            AccountNameText.Text = "Локальный профиль: " + _session.PlayerName;
+            AccountStatusText.Text = "☄  " + _session.PlayerName + " · офлайн  ▾";
+            AccountLoginButton.Visibility = Visibility.Visible;
+            AccountLogoutButton.Visibility = Visibility.Visible;
+        }
         else
         {
-            AccountNameText.Text = "Вошли как " + _session.PlayerName;
+            AccountNameText.Text = "Microsoft: " + _session.PlayerName;
             AccountStatusText.Text = "♙  " + _session.PlayerName + "  ▾";
             AccountLoginButton.Visibility = Visibility.Collapsed;
             AccountLogoutButton.Visibility = Visibility.Visible;

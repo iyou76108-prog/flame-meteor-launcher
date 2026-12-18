@@ -15,7 +15,7 @@ public sealed class MinecraftLaunchService
     {
         if (!File.Exists(javaExecutable))
             throw new FileNotFoundException("Java runtime не найден.", javaExecutable);
-        if (session.ExpiresAt <= DateTimeOffset.UtcNow)
+        if (!session.IsOffline && session.ExpiresAt <= DateTimeOffset.UtcNow)
             throw new InvalidOperationException("Сессия Microsoft истекла. Войди в аккаунт ещё раз.");
 
         using var vanilla = JsonDocument.Parse(File.ReadAllText(profile.VanillaVersionJsonPath));
@@ -47,8 +47,8 @@ public sealed class MinecraftLaunchService
             ["$" + "{auth_uuid}"] = session.Uuid.Replace("-", "", StringComparison.Ordinal),
             ["$" + "{auth_access_token}"] = session.AccessToken,
             ["$" + "{clientid}"] = "0",
-            ["$" + "{auth_xuid}"] = session.XboxUserId,
-            ["$" + "{user_type}"] = "msa",
+            ["$" + "{auth_xuid}"] = session.IsOffline ? "" : session.XboxUserId,
+            ["$" + "{user_type}"] = session.IsOffline ? "legacy" : "msa",
             ["$" + "{version_type}"] = "release",
             ["$" + "{user_properties}"] = "{}",
             ["$" + "{resolution_width}"] = "1280",
@@ -281,7 +281,7 @@ public sealed class MinecraftLaunchService
         Add("--assetIndex", profile.AssetIndexId);
         Add("--uuid", session.Uuid.Replace("-", "", StringComparison.Ordinal));
         Add("--accessToken", session.AccessToken);
-        Add("--userType", "msa");
+        Add("--userType", session.IsOffline ? "legacy" : "msa");
     }
 
     private static string? GetString(JsonElement element, string property) =>

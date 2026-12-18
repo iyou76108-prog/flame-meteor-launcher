@@ -482,31 +482,23 @@
                         <TextBlock Text="Аккаунт" Style="{StaticResource PageHeading}"/>
                         <Border Style="{StaticResource Panel}" Margin="0,12,0,0">
                             <StackPanel>
-                                <TextBlock Text="Microsoft account"
-                                           FontSize="18" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="AccountNameText"
-                                           Text="Вы не вошли в аккаунт"
-                                           Foreground="#FF9B68" FontSize="15"
-                                           FontWeight="SemiBold" Margin="0,8,0,0"/>
-                                <TextBlock Text="Безопасный вход через Microsoft Device Code Flow. Пароль вводится только на официальной странице Microsoft."
-                                           Foreground="#929BAC" TextWrapping="Wrap"
-                                           Margin="0,8,0,0"/>
-                                <Button x:Name="AccountLoginButton"
-                                        Style="{StaticResource PrimaryButton}"
-                                        Content="ВОЙТИ ЧЕРЕЗ MICROSOFT"
-                                        HorizontalAlignment="Left"
-                                        Margin="0,18,0,0"
-                                        Click="SignInButton_Click"/>
-                                <Button x:Name="AccountLogoutButton"
-                                        Style="{StaticResource SecondaryButton}"
-                                        Content="ВЫЙТИ ИЗ АККАУНТА"
-                                        HorizontalAlignment="Left"
-                                        Margin="0,10,0,0"
-                                        Click="SignOutButton_Click"
-                                        Visibility="Collapsed"/>
-                                <TextBlock Text="Для входа нужен Client ID собственного Microsoft desktop-приложения. Его можно задать в Настройках."
-                                           Foreground="#929BAC" FontSize="11"
-                                           TextWrapping="Wrap" Margin="0,16,0,0"/>
+                                <TextBlock Text="Microsoft account" FontSize="18" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="AccountNameText" Text="Вы не вошли в аккаунт" Foreground="#FF9B68" FontSize="15" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                <TextBlock Text="Безопасный вход через Microsoft Device Code Flow. Пароль вводится только на официальной странице Microsoft." Foreground="#929BAC" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <Button x:Name="AccountLoginButton" Style="{StaticResource PrimaryButton}" Content="ВОЙТИ ЧЕРЕЗ MICROSOFT" HorizontalAlignment="Left" Margin="0,18,0,0" Click="SignInButton_Click"/>
+                                <Button x:Name="AccountLogoutButton" Style="{StaticResource SecondaryButton}" Content="ВЫЙТИ ИЗ ПРОФИЛЯ" HorizontalAlignment="Left" Margin="0,10,0,0" Click="SignOutButton_Click" Visibility="Collapsed"/>
+                                <TextBlock Text="Microsoft-вход подходит для серверов с online-mode и требует лицензию Minecraft Java Edition." Foreground="#929BAC" FontSize="11" TextWrapping="Wrap" Margin="0,16,0,0"/>
+                                <TextBlock Text="Для входа нужен Client ID собственного Microsoft desktop-приложения. Его можно задать в Настройках." Foreground="#929BAC" FontSize="11" TextWrapping="Wrap" Margin="0,7,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Panel}" Margin="0,12,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Локальный профиль по нику" FontSize="18" FontWeight="SemiBold"/>
+                                <TextBlock Text="Без Microsoft-входа. Используй его в одиночной игре или на серверах, владельцы которых явно включили offline-mode." Foreground="#929BAC" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <TextBlock Text="ИГРОВОЙ НИК (3–16 СИМВОЛОВ)" Foreground="#FF8A55" FontSize="10" FontWeight="Bold" Margin="0,16,0,0"/>
+                                <TextBox x:Name="OfflinePlayerNameTextBox" Text="Player" Margin="0,8,0,0" Padding="9" Background="#202633" Foreground="White" BorderBrush="#343B49" MaxLength="16"/>
+                                <Button x:Name="OfflineLoginButton" Style="{StaticResource PrimaryButton}" Content="ВОЙТИ ПО НИКУ" HorizontalAlignment="Left" Margin="0,14,0,0" Click="SignInOfflineButton_Click"/>
+                                <TextBlock Text="Важно: этот профиль не проходит проверку на серверах с online-mode=true. На offline-mode серверах имя не подтверждается Microsoft и может быть подделано другим игроком." Foreground="#D2A18E" FontSize="11" TextWrapping="Wrap" Margin="0,12,0,0"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>

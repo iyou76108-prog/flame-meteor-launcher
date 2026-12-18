@@ -16,7 +16,9 @@ All three JAR files were inspected directly. Their mod metadata and SHA-256 dige
 - Dark WPF desktop UI with Home, Versions, Mods, Account, and Settings sections.
 - Local launcher settings for game directory, memory, optional Java 21 executable, and Microsoft Client ID.
 - Microsoft Device Code sign-in through MSAL, Xbox Live, XSTS, and Minecraft Services.
-- Minecraft entitlement/profile checks before a user session is accepted.
+- Minecraft entitlement/profile checks before a Microsoft session is accepted.
+- Local nickname profile with a deterministic Minecraft offline UUID for single-player and servers explicitly configured with `online-mode=false`.
+- Separate `legacy` launch arguments for local/offline profiles; no Microsoft or Minecraft authentication endpoint is called for that mode.
 - Official Mojang version manifest and client download.
 - Minecraft libraries, Windows native libraries, asset index and game assets download with SHA-1 verification.
 - Fabric Loader selection and headless installation through Fabric Installer.
@@ -40,8 +42,8 @@ Requirements:
 dotnet run --project .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj
 ~~~
 
-4. Follow docs/MICROSOFT-APP-SETUP.md and save your Application (client) ID in **Настройки**.
-5. Sign in from **Аккаунт**.
+4. For Microsoft authentication, follow docs/MICROSOFT-APP-SETUP.md and save your Application (client) ID in **Настройки**. This is required for servers with `online-mode=true`.
+5. Open **Аккаунт** and either sign in with Microsoft or enter a 3–16 character local nickname and press **ВОЙТИ ПО НИКУ**. The local profile works in single-player and on servers that have deliberately enabled `online-mode=false`; it cannot join online-mode servers.
 6. Open **Моды** and press **ИМПОРТИРОВАТЬ ZIP С МОДАМИ**. Select the supplied FlameMeteor-local-mods.zip archive. The app copies only the three pinned filenames into its per-user data folder and validates all SHA-256 digests before replacing any existing files.
 7. Press **ПРОВЕРИТЬ / ВОССТАНОВИТЬ МОДЫ**.
 8. Open **Версии** and press **СКАЧАТЬ / ВОССТАНОВИТЬ ИГРУ**.
@@ -76,4 +78,4 @@ Third-party mods remain under their respective licenses:
 - Fabric API — Apache-2.0
 - Baritone — LGPL-3.0
 
-This is an independent project and is not affiliated with Mojang or Microsoft. Minecraft is not included; users must own Minecraft Java Edition and sign in with a valid Microsoft account.
+This is an independent project and is not affiliated with Mojang or Microsoft. Minecraft game files are downloaded from official Mojang metadata. Microsoft authentication is required for online-mode servers. The local nickname profile is intended only for single-player and servers whose owners explicitly permit offline mode; those servers do not authenticate player identity, so usernames can be impersonated. This launcher does not bypass online-mode authentication.
