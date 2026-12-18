@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using FlameMeteorLauncher.App.Services;
 
 namespace FlameMeteorLauncher.App;
 
@@ -39,6 +40,34 @@ public partial class MainWindow : Window
             "Flame Meteor Launcher",
             MessageBoxButton.OK,
             MessageBoxImage.Information);
+    }
+
+    private async void VerifyModsButton_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            var gameDirectory = Path.Combine(roaming, ".minecraft", "flame-meteor");
+
+            var results = await ModpackInstaller.InstallOrRepairRequiredModsAsync(gameDirectory);
+            var report = string.Join(
+                Environment.NewLine,
+                results.Select(result => $"• {result.DisplayName} {result.Version}: {result.Status}"));
+
+            MessageBox.Show(
+                $"Обязательные моды проверены.\n\n{report}\n\nПапка профиля:\n{gameDirectory}",
+                "Flame Meteor — проверка модов",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                ex.Message,
+                "Не удалось проверить моды",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
     }
 
     private void Navigate(string page)
