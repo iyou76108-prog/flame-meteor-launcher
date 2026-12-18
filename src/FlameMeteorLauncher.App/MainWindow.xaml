@@ -450,6 +450,14 @@
                                            FontWeight="SemiBold"/>
                                 <TextBlock Text="1.15.0-4-g67ba6869  •  обязательный  •  LGPL-3.0"
                                            Foreground="#929BAC" Margin="0,5,0,0"/>
+                                <Button Style="{StaticResource PrimaryButton}"
+                                        Content="ПРОВЕРИТЬ / ВОССТАНОВИТЬ МОДЫ"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,22,0,0"
+                                        Click="VerifyModsButton_Click"/>
+                                <TextBlock Text="Папка игры: %AppData%\\.minecraft\\flame-meteor"
+                                           Foreground="#929BAC" FontSize="11"
+                                           TextWrapping="Wrap" Margin="0,10,0,0"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
