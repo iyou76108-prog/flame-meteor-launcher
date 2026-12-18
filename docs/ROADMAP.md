@@ -29,13 +29,13 @@
 - [x] Build JVM and game arguments from version metadata
 - [x] Launch Minecraft process and write stdout/stderr log
 - [ ] Validate an end-to-end launch with a real Microsoft account and clean installation
-- [ ] Persist MSAL token cache securely across application restarts
+- [x] Persist MSAL token cache encrypted with Windows DPAPI
 
 ## Milestone 5 — Settings and release
 - [x] Memory and game-directory settings
 - [x] Windows self-contained publish workflow
 - [x] Latest-release check and update helper
 - [x] GitHub Release workflow for version tags
-- [ ] Add installer / uninstaller
+- [x] Add Inno Setup installer and uninstaller
 - [ ] Sign Windows binaries
-- [ ] Publish first tagged release and test in-app update
+- [ ] Publish first tagged release and test in-app update end-to-end
