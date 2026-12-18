@@ -71,10 +71,20 @@ public sealed class MinecraftLaunchService
             CreateNoWindow = true
         };
 
-        startInfo.ArgumentList.Add("-Xms512M");
-        startInfo.ArgumentList.Add("-Xmx" + Math.Clamp(memoryMb, 2048, 32768) + "M");
         AddArguments(vanilla.RootElement, "jvm", variables, startInfo.ArgumentList);
         AddArguments(fabric.RootElement, "jvm", variables, startInfo.ArgumentList);
+
+        // Respect the RAM value selected in launcher settings rather than the
+        // default -Xmx values shipped in a Minecraft version manifest.
+        var metadataJvmArguments = startInfo.ArgumentList
+            .Where(value => !value.StartsWith("-Xmx", StringComparison.Ordinal) &&
+                            !value.StartsWith("-Xms", StringComparison.Ordinal))
+            .ToArray();
+        startInfo.ArgumentList.Clear();
+        startInfo.ArgumentList.Add("-Xms512M");
+        startInfo.ArgumentList.Add("-Xmx" + Math.Clamp(memoryMb, 2048, 32768) + "M");
+        foreach (var argument in metadataJvmArguments)
+            startInfo.ArgumentList.Add(argument);
 
         if (!startInfo.ArgumentList.Any(value => value is "-cp" or "-classpath"))
         {
@@ -84,8 +94,6 @@ public sealed class MinecraftLaunchService
 
         if (!startInfo.ArgumentList.Any(value => value.StartsWith("-Djava.library.path=", StringComparison.Ordinal)))
             startInfo.ArgumentList.Add("-Djava.library.path=" + profile.NativesDirectory);
-        if (!startInfo.ArgumentList.Any(value => value.StartsWith("-Xmx", StringComparison.Ordinal)))
-            startInfo.ArgumentList.Add("-Xmx" + Math.Clamp(memoryMb, 2048, 32768) + "M");
 
         startInfo.ArgumentList.Add(mainClass);
         var gameArgumentCount = AddArguments(vanilla.RootElement, "game", variables, startInfo.ArgumentList);
@@ -125,16 +133,38 @@ public sealed class MinecraftLaunchService
         foreach (var library in libraries.EnumerateArray())
         {
             if (!Allowed(library)) continue;
-            if (!library.TryGetProperty("downloads", out var downloads) ||
-                !downloads.TryGetProperty("artifact", out var artifact))
-                continue;
+            string? relative = null;
+            if (library.TryGetProperty("downloads", out var downloads) &&
+                downloads.TryGetProperty("artifact", out var artifact) &&
+                artifact.TryGetProperty("path", out var path))
+            {
+                relative = path.GetString();
+            }
+            else if (library.TryGetProperty("name", out var coordinate))
+            {
+                relative = MavenPath(coordinate.GetString() ?? "");
+            }
 
-            var relative = artifact.TryGetProperty("path", out var path) ? path.GetString() : null;
             if (string.IsNullOrWhiteSpace(relative)) continue;
-
             var fullPath = Path.GetFullPath(Path.Combine(gameDirectory, "libraries", relative));
             if (File.Exists(fullPath)) result.Add(fullPath);
         }
+    }
+
+    private static string MavenPath(string coordinate)
+    {
+        var partsWithExtension = coordinate.Split('@');
+        var parts = partsWithExtension[0].Split(':');
+        if (parts.Length < 3)
+            throw new InvalidDataException("Некорректная Maven-координата: " + coordinate);
+
+        var group = parts[0].Replace('.', Path.DirectorySeparatorChar);
+        var artifact = parts[1];
+        var version = parts[2];
+        var classifier = parts.Length > 3 ? "-" + parts[3] : "";
+        var extension = partsWithExtension.Length > 1 ? partsWithExtension[1] : "jar";
+        return Path.Combine(group, artifact, version,
+            artifact + "-" + version + classifier + "." + extension);
     }
 
     private static int AddArguments(
