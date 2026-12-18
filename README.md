@@ -34,11 +34,7 @@ Requirements:
 - .NET 10 SDK or Visual Studio 2026 with **.NET desktop development**
 
 1. Clone this repository.
-2. Extract the supplied FlameMeteor-local-mods.zip into the repository root. It contains:
-   - assets/mods/meteor-client-1.21.11-82.jar
-   - assets/mods/fabric-api-0.141.6-1.21.11.jar
-   - assets/mods/baritone-api-fabric-1.15.0-4-g67ba6869.jar
-3. Open src/FlameMeteorLauncher.App/FlameMeteorLauncher.App.csproj and press **F5**, or run:
+2. Open src/FlameMeteorLauncher.App/FlameMeteorLauncher.App.csproj and press **F5**, or run:
 
 ~~~powershell
 dotnet run --project .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj
@@ -46,9 +42,10 @@ dotnet run --project .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.cspro
 
 4. Follow docs/MICROSOFT-APP-SETUP.md and save your Application (client) ID in **Настройки**.
 5. Sign in from **Аккаунт**.
-6. Open **Версии** and press **СКАЧАТЬ / ВОССТАНОВИТЬ ИГРУ**.
-7. Open **Моды** and verify that the three required JARs are installed.
-8. Press **ИГРАТЬ**.
+6. Open **Моды** and press **ИМПОРТИРОВАТЬ ZIP С МОДАМИ**. Select the supplied FlameMeteor-local-mods.zip archive. The app copies only the three pinned filenames into its per-user data folder and validates all SHA-256 digests before replacing any existing files.
+7. Press **ПРОВЕРИТЬ / ВОССТАНОВИТЬ МОДЫ**.
+8. Open **Версии** and press **СКАЧАТЬ / ВОССТАНОВИТЬ ИГРУ**.
+9. Press **ИГРАТЬ**.
 
 The dedicated game profile is stored under:
 
@@ -72,7 +69,7 @@ A push to main triggers GitHub Actions and publishes a self-contained Windows ZI
 
 ## Third-party JAR files
 
-The mod JARs are intentionally excluded from Git by .gitignore to avoid accidentally redistributing third-party binaries from this public repository. Keep the supplied archive locally and extract it under the repository root before building a player-ready local package. A CI artifact built from the public repository alone does not include those three JARs until a distributable mod asset source is configured.
+The mod JARs are intentionally excluded from Git by .gitignore to avoid accidentally redistributing third-party binaries from this public repository. Keep the supplied archive locally and extract it under the repository root before building a player-ready local package. The Windows installer and CI ZIP built from the public repository do not include those three JARs. After installing, use the in-app ZIP import button and select the mod archive; this keeps the public repository free of third-party binary redistribution.
 
 Third-party mods remain under their respective licenses:
 - Meteor Client — GPL-3.0
