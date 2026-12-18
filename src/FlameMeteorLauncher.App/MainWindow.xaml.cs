@@ -24,6 +24,23 @@ public partial class MainWindow : Window
         Navigate("Account");
     }
 
+    private void VersionButton_Click(object sender, RoutedEventArgs e)
+    {
+        Navigate("Versions");
+    }
+
+    private void PlayButton_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show(
+            "Первый экран Flame Meteor Launcher готов.\n\n" +
+            "Дальше подключим установку Minecraft 1.21.11, Fabric Loader, " +
+            "проверку трёх обязательных модов и реальный запуск игры.\n\n" +
+            "Сейчас кнопка запуска демонстрационная.",
+            "Flame Meteor Launcher",
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+    }
+
     private void Navigate(string page)
     {
         HomePage.Visibility = Visibility.Collapsed;
@@ -34,10 +51,6 @@ public partial class MainWindow : Window
 
         switch (page)
         {
-            case "Home":
-                HomePage.Visibility = Visibility.Visible;
-                PageTitle.Text = "Главная";
-                break;
             case "Versions":
                 VersionsPage.Visibility = Visibility.Visible;
                 PageTitle.Text = "Версии";
@@ -59,16 +72,5 @@ public partial class MainWindow : Window
                 PageTitle.Text = "Главная";
                 break;
         }
-    }
-
-    private void PlayButton_Click(object sender, RoutedEventArgs e)
-    {
-        MessageBox.Show(
-            "Интерфейс Flame Meteor готов.\n\n" +
-            "На следующем этапе подключим установку Minecraft, Fabric, " +
-            "проверку обязательных модов и настоящий запуск игры.",
-            "Flame Meteor Launcher",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information);
     }
 }
