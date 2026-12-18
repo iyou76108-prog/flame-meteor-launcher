@@ -8,7 +8,7 @@ using FlameMeteorLauncher.App.Models;
 
 namespace FlameMeteorLauncher.App.Services;
 
-public sealed record InstalledMinecraftProfile(string MinecraftVersion, string ProfileId, string VanillaVersionJsonPath, string FabricVersionJsonPath, string AssetIndexId, string NativesDirectory, string GameDirectory);
+public sealed record InstalledMinecraftProfile(string MinecraftVersion, string ProfileId, string VanillaVersionJsonPath, string FabricVersionJsonPath, string AssetIndexId, string NativesDirectory, string? LoggingConfigPath, string GameDirectory);
 
 public sealed class MinecraftInstallerService
 {
@@ -38,6 +38,22 @@ public sealed class MinecraftInstallerService
         var client = root.GetProperty("downloads").GetProperty("client");
         await DownloadAsync(client.GetProperty("url").GetString()!, Path.Combine(versionFolder, MinecraftVersion + ".jar"), GetString(client, "sha1"), cancellationToken);
 
+        string? loggingConfigPath = null;
+        if (root.TryGetProperty("logging", out var logging) &&
+            logging.TryGetProperty("client", out var clientLogging) &&
+            clientLogging.TryGetProperty("file", out var loggingFile))
+        {
+            var loggingFileId = loggingFile.GetProperty("id").GetString()
+                ?? throw new InvalidDataException("В метаданных не задан id Log4j-конфига.");
+            loggingConfigPath = Path.Combine(assets, "log_configs", loggingFileId);
+            await DownloadAsync(
+                loggingFile.GetProperty("url").GetString()
+                    ?? throw new InvalidDataException("В метаданных не задан URL Log4j-конфига."),
+                loggingConfigPath,
+                GetString(loggingFile, "sha1"),
+                cancellationToken);
+        }
+
         progress?.Report(new("Libraries", 0, 1, "Скачиваем библиотеки и системные файлы…"));
         await DownloadLibrariesAsync(root.GetProperty("libraries"), gameDirectory, natives, progress, cancellationToken);
 
@@ -64,7 +80,7 @@ public sealed class MinecraftInstallerService
 
         var id = Path.GetFileNameWithoutExtension(fabricPath);
         progress?.Report(new("Готово", 1, 1, "Minecraft " + MinecraftVersion + " и Fabric " + loader + " готовы."));
-        return new InstalledMinecraftProfile(MinecraftVersion, id, vanillaJsonPath, fabricPath, assetId, natives, gameDirectory);
+        return new InstalledMinecraftProfile(MinecraftVersion, id, vanillaJsonPath, fabricPath, assetId, natives, loggingConfigPath, gameDirectory);
     }
 
     private static async Task<JsonDocument> GetJsonAsync(string url, CancellationToken ct)
