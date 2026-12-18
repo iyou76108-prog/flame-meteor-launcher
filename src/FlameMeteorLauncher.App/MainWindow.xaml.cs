@@ -1,3 +1,4 @@
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -269,6 +270,45 @@ public partial class MainWindow : Window
             AccountStatusText.Text = "♙  " + _session.PlayerName + "  ▾";
             AccountLoginButton.Visibility = Visibility.Collapsed;
             AccountLogoutButton.Visibility = Visibility.Visible;
+        }
+    }
+
+    private async void ImportModsButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Выбери архив Flame Meteor с тремя модами",
+            Filter = "ZIP архивы (*.zip)|*.zip",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+
+        if (dialog.ShowDialog(this) != true)
+            return;
+
+        try
+        {
+            InstallStatusText.Text = "Импортируем и проверяем три обязательных мода…";
+            var imported = await ModpackArchiveService.ImportAsync(dialog.FileName);
+            var report = string.Join(
+                Environment.NewLine,
+                imported.Select(item => "• " + item.DisplayName + " " +
+                    item.Version + " — SHA-256 проверен"));
+
+            InstallStatusText.Text = "Архив модов импортирован и проверен.";
+            MessageBox.Show(this,
+                "Моды сохранены в пользовательскую папку лаунчера.\n\n" + report +
+                "\n\nТеперь нажми «ПРОВЕРИТЬ / ВОССТАНОВИТЬ МОДЫ».",
+                "Flame Meteor — импорт завершён",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message,
+                "Не удалось импортировать архив модов",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
         }
     }
 
