@@ -249,8 +249,9 @@ public partial class MainWindow : Window
     private void SignOutButton_Click(object sender, RoutedEventArgs e)
     {
         _session = null;
+        _authentication.ClearCachedSignIn();
         UpdateAccountUi();
-        InstallStatusText.Text = "Выполнен выход из аккаунта.";
+        InstallStatusText.Text = "Локальный вход выполнен. Кэш Microsoft очищен.";
     }
 
     private void UpdateAccountUi()
