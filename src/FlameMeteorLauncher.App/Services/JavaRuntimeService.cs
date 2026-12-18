@@ -76,6 +76,24 @@ public sealed class JavaRuntimeService
         return finalJava;
     }
 
+    public async Task<string> ValidateJavaPathAsync(
+        string javaExecutable,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(javaExecutable) || !File.Exists(javaExecutable))
+            throw new FileNotFoundException("Указанный java.exe не найден.", javaExecutable);
+
+        var majorVersion = await GetMajorVersionAsync(javaExecutable, cancellationToken);
+        if (majorVersion < 21)
+        {
+            throw new InvalidOperationException(
+                $"Для Minecraft 1.21.11 нужна Java 21 или новее. " +
+                $"В выбранном файле обнаружена Java {majorVersion}.");
+        }
+
+        return Path.GetFullPath(javaExecutable);
+    }
+
     private static string? FindJavaExecutable()
     {
         var candidates = new List<string>();
