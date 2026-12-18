@@ -228,7 +228,7 @@
                         Background="#191F2B" Foreground="#D7DBE3"
                         BorderThickness="0" Padding="14,8" Cursor="Hand"
                         Click="AccountShortcut_Click">
-                    <TextBlock Text="♙  Не авторизован  ▾"/>
+                    <TextBlock x:Name="AccountStatusText" Text="♙  Не авторизован  ▾"/>
                 </Button>
             </Grid>
 
@@ -424,6 +424,11 @@
                                            Margin="0,14,0,0"/>
                                 <TextBlock Text="Этот профиль связан с обязательным комплектом модов."
                                            Foreground="#929BAC" Margin="0,6,0,0"/>
+                                <Button Style="{StaticResource PrimaryButton}"
+                                        Content="СКАЧАТЬ / ВОССТАНОВИТЬ ИГРУ"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,20,0,0"
+                                        Click="InstallGameButton_Click"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -471,9 +476,29 @@
                             <StackPanel>
                                 <TextBlock Text="Microsoft account"
                                            FontSize="18" FontWeight="SemiBold"/>
-                                <TextBlock Text="Вход будет выполняться через официальный Microsoft sign-in flow. Пароль от Microsoft лаунчер запрашивать или хранить не будет."
+                                <TextBlock x:Name="AccountNameText"
+                                           Text="Вы не вошли в аккаунт"
+                                           Foreground="#FF9B68" FontSize="15"
+                                           FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                <TextBlock Text="Безопасный вход через Microsoft Device Code Flow. Пароль вводится только на официальной странице Microsoft."
                                            Foreground="#929BAC" TextWrapping="Wrap"
                                            Margin="0,8,0,0"/>
+                                <Button x:Name="AccountLoginButton"
+                                        Style="{StaticResource PrimaryButton}"
+                                        Content="ВОЙТИ ЧЕРЕЗ MICROSOFT"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,18,0,0"
+                                        Click="SignInButton_Click"/>
+                                <Button x:Name="AccountLogoutButton"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Content="ВЫЙТИ ИЗ АККАУНТА"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,10,0,0"
+                                        Click="SignOutButton_Click"
+                                        Visibility="Collapsed"/>
+                                <TextBlock Text="Для входа нужен Client ID собственного Microsoft desktop-приложения. Его можно задать в Настройках."
+                                           Foreground="#929BAC" FontSize="11"
+                                           TextWrapping="Wrap" Margin="0,16,0,0"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -487,9 +512,52 @@
                             <StackPanel>
                                 <TextBlock Text="Параметры запуска"
                                            FontSize="18" FontWeight="SemiBold"/>
-                                <TextBlock Text="Здесь появятся настройки оперативной памяти, Java runtime, папки игры и аргументов JVM."
-                                           Foreground="#929BAC" TextWrapping="Wrap"
-                                           Margin="0,8,0,0"/>
+                                <TextBlock Text="ОПЕРАТИВНАЯ ПАМЯТЬ"
+                                           Foreground="#FF8A55" FontSize="10"
+                                           FontWeight="Bold"/>
+                                <ComboBox x:Name="MemoryComboBox"
+                                          SelectedIndex="1"
+                                          Margin="0,8,0,18"
+                                          Padding="8"
+                                          Background="#202633"
+                                          Foreground="White">
+                                    <ComboBoxItem Content="2048"/>
+                                    <ComboBoxItem Content="4096"/>
+                                    <ComboBoxItem Content="6144"/>
+                                    <ComboBoxItem Content="8192"/>
+                                    <ComboBoxItem Content="12288"/>
+                                    <ComboBoxItem Content="16384"/>
+                                </ComboBox>
+                                <TextBlock Text="ПАПКА ИГРЫ"
+                                           Foreground="#FF8A55" FontSize="10"
+                                           FontWeight="Bold"/>
+                                <TextBox x:Name="GameDirectoryTextBox"
+                                         Margin="0,8,0,18"
+                                         Padding="9"
+                                         Background="#202633"
+                                         Foreground="White"
+                                         BorderBrush="#343B49"/>
+                                <TextBlock Text="MICROSOFT CLIENT ID"
+                                           Foreground="#FF8A55" FontSize="10"
+                                           FontWeight="Bold"/>
+                                <TextBox x:Name="ClientIdTextBox"
+                                         Margin="0,8,0,6"
+                                         Padding="9"
+                                         Background="#202633"
+                                         Foreground="White"
+                                         BorderBrush="#343B49"/>
+                                <TextBlock Text="Создай приложение в Microsoft Entra, выбери Personal Microsoft accounts и включи public client/device code flow. Client Secret не нужен и его нельзя встраивать в desktop-приложение."
+                                           Foreground="#929BAC" FontSize="11"
+                                           TextWrapping="Wrap" Margin="0,0,0,18"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource PrimaryButton}"
+                                            Content="СОХРАНИТЬ НАСТРОЙКИ"
+                                            Click="SaveSettingsButton_Click"/>
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Content="ПРОВЕРИТЬ ОБНОВЛЕНИЯ"
+                                            Margin="10,0,0,0"
+                                            Click="CheckUpdatesButton_Click"/>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -497,7 +565,8 @@
             </Grid>
 
             <Grid Grid.Row="2">
-                <TextBlock Text="FLAME METEOR LAUNCHER  •  v0.1.0"
+                <TextBlock x:Name="InstallStatusText"
+                           Text="FLAME METEOR LAUNCHER  •  v0.1.0"
                            FontSize="10" Foreground="#636D7E"
                            VerticalAlignment="Center"/>
                 <TextBlock Text="Независимый проект"
