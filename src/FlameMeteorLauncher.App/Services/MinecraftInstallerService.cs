@@ -30,7 +30,11 @@ public sealed class MinecraftInstallerService
         if (entry.ValueKind == JsonValueKind.Undefined) throw new InvalidOperationException("Minecraft " + MinecraftVersion + " не найден в официальном version manifest.");
         var versionFolder = Path.Combine(versions, MinecraftVersion); Directory.CreateDirectory(versionFolder);
         var vanillaJsonPath = Path.Combine(versionFolder, MinecraftVersion + ".json");
-        await DownloadAsync(entry.GetProperty("url").GetString()!, vanillaJsonPath, null, cancellationToken);
+        await DownloadAsync(
+            entry.GetProperty("url").GetString()!,
+            vanillaJsonPath,
+            GetString(entry, "sha1"),
+            cancellationToken);
         using var vanilla = JsonDocument.Parse(await File.ReadAllTextAsync(vanillaJsonPath, cancellationToken));
         var root = vanilla.RootElement;
 
@@ -45,6 +49,8 @@ public sealed class MinecraftInstallerService
         {
             var loggingFileId = loggingFile.GetProperty("id").GetString()
                 ?? throw new InvalidDataException("В метаданных не задан id Log4j-конфига.");
+            if (Path.GetFileName(loggingFileId) != loggingFileId)
+                throw new InvalidDataException("Некорректный id Log4j-конфига в метаданных.");
             loggingConfigPath = Path.Combine(assets, "log_configs", loggingFileId);
             await DownloadAsync(
                 loggingFile.GetProperty("url").GetString()
