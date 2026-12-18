@@ -9,8 +9,9 @@
 ## Milestone 2 — Managed modpack
 - [x] Pin exact uploaded mod metadata and SHA-256 digests
 - [x] Verify local mod JAR files
+- [x] Import the provided mod archive safely and verify all SHA-256 digests
 - [x] Copy/repair required mods into a dedicated game profile
-- [ ] Add a configured official distribution source for the three JAR files
+- [ ] Configure an official remote mod asset source for unattended mod provisioning
 - [ ] Add safe mod update mechanism
 
 ## Milestone 3 — Minecraft installation
