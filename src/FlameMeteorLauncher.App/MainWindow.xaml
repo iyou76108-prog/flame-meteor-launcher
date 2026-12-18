@@ -1,0 +1,378 @@
+<Window x:Class="FlameMeteorLauncher.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Flame Meteor Launcher"
+        Width="1200"
+        Height="760"
+        MinWidth="980"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B0D12"
+        Foreground="#F5F6F8"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#B4BAC7"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="16,13"/>
+            <Setter Property="Margin" Value="0,3,0,3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Surface"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="9"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Surface" Property="Background" Value="#202633"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Template>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#FFFF642E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="28,15"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Surface"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="11"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Surface" Property="Background" Value="#FFFF7B4D"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Surface" Property="Background" Value="#FFE94E1D"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Template>
+        </Style>
+
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="Background" Value="#151A24"/>
+            <Setter Property="BorderBrush" Value="#252C39"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+
+        <Style x:Key="MutedText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#929AAC"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="238"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT NAVIGATION -->
+        <Border Grid.Column="0" Background="#10141C" BorderBrush="#252B37"
+                BorderThickness="0,0,1,0">
+            <DockPanel Margin="18,22,18,18">
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal" Margin="4,2,0,34">
+                        <TextBlock Text="☄" FontSize="30" Foreground="#FFFF682E"
+                                   VerticalAlignment="Center" Margin="0,0,9,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="FLAME METEOR" FontWeight="ExtraBold"
+                                       FontSize="16" Foreground="White"/>
+                            <TextBlock Text="METEOR CLIENT EDITION" FontSize="9"
+                                       Foreground="#8E96A8" Margin="1,3,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Text="МЕНЮ" Foreground="#687184" FontSize="10"
+                               FontWeight="Bold" Margin="10,0,0,10"/>
+
+                    <Button Style="{StaticResource NavButton}" Tag="Home"
+                            Click="Navigation_Click" Background="#2A1D1A"
+                            Foreground="#FFFF793F">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⌂" FontSize="19" Width="30"/>
+                            <TextBlock Text="Главная" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource NavButton}" Tag="Versions"
+                            Click="Navigation_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="▣" FontSize="17" Width="30"/>
+                            <TextBlock Text="Версии" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource NavButton}" Tag="Mods"
+                            Click="Navigation_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="✣" FontSize="18" Width="30"/>
+                            <TextBlock Text="Моды" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource NavButton}" Tag="Account"
+                            Click="Navigation_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="♙" FontSize="18" Width="30"/>
+                            <TextBlock Text="Аккаунт" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource NavButton}" Tag="Settings"
+                            Click="Navigation_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⚙" FontSize="18" Width="30"/>
+                            <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" Background="#191F2B"
+                        CornerRadius="12" Padding="13" Margin="0,20,0,0">
+                    <StackPanel>
+                        <TextBlock Text="☄  FLAME METEOR" Foreground="#FFFF793F"
+                                   FontWeight="Bold" FontSize="11"/>
+                        <TextBlock Text="Launcher v0.1.0" Foreground="#7F8899"
+                                   FontSize="10" Margin="0,5,0,0"/>
+                        <TextBlock Text="Твоя игра. Твои правила."
+                                   Foreground="#AAB1BE" FontSize="11"
+                                   Margin="0,13,0,0"/>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- MAIN AREA -->
+        <Grid Grid.Column="1" Margin="28,20,28,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="54"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <TextBlock x:Name="PageTitle" Text="Главная" FontSize="22"
+                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Background="#191F2B" Foreground="#C3C9D4"
+                        BorderThickness="0" Padding="14,9" Cursor="Hand"
+                        Click="AccountShortcut_Click">
+                    <TextBlock Text="♙  Не авторизован  ▾"/>
+                </Button>
+            </Grid>
+
+            <Grid x:Name="PageHost" Grid.Row="1" Margin="0,10,0,8">
+
+                <!-- HOME -->
+                <ScrollViewer x:Name="HomePage" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <Border CornerRadius="18" Padding="30" MinHeight="270"
+                                Background="#191D28" BorderBrush="#303646"
+                                BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="220"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="MINECRAFT JAVA EDITION"
+                                               Foreground="#FF8A55" FontSize="11"
+                                               FontWeight="Bold"/>
+                                    <TextBlock Text="FLAME METEOR"
+                                               FontSize="38" FontWeight="ExtraBold"
+                                               Margin="0,10,0,0"/>
+                                    <TextBlock Text="METEOR CLIENT EDITION"
+                                               FontSize="15" Foreground="#AAB2C1"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="Твой мир. Твои правила."
+                                               FontSize="15" Foreground="#929AAC"
+                                               Margin="0,12,0,0"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                                        <Border Background="#282E3B" CornerRadius="7"
+                                                Padding="12,8">
+                                            <TextBlock Text="Minecraft 1.21.11"
+                                                       FontWeight="SemiBold"/>
+                                        </Border>
+                                        <Border Background="#282E3B" CornerRadius="7"
+                                                Padding="12,8" Margin="8,0,0,0">
+                                            <TextBlock Text="Fabric"/>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="#241D20"
+                                        CornerRadius="18" Margin="12,4,0,4">
+                                    <Grid>
+                                        <TextBlock Text="☄" FontSize="100"
+                                                   Foreground="#FFFF682E"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.25*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Panel}" Grid.Column="0">
+                                <StackPanel>
+                                    <TextBlock Text="ГОТОВ К ИГРЕ?" FontSize="11"
+                                               Foreground="#929AAC" FontWeight="Bold"/>
+                                    <TextBlock Text="Запусти Flame Meteor"
+                                               FontSize="20" FontWeight="SemiBold"
+                                               Margin="0,7,0,5"/>
+                                    <TextBlock Text="Твой профиль Minecraft с заранее настроенными модами."
+                                               Foreground="#929AAC" TextWrapping="Wrap"/>
+                                    <Button Style="{StaticResource PrimaryButton}"
+                                            Content="▶   ИГРАТЬ" HorizontalAlignment="Left"
+                                            Margin="0,18,0,0" Click="PlayButton_Click"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Panel}" Grid.Column="1" Margin="14,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="ОБЯЗАТЕЛЬНЫЕ МОДЫ"
+                                               FontSize="11" Foreground="#929AAC"
+                                               FontWeight="Bold"/>
+                                    <TextBlock Text="Meteor Client" Margin="0,12,0,0"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="Fabric API" Margin="0,7,0,0"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="Baritone" Margin="0,7,0,0"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="Эти моды будут частью профиля запуска."
+                                               Foreground="#929AAC" FontSize="11"
+                                               TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource Panel}" Margin="0,16,0,8">
+                            <StackPanel>
+                                <TextBlock Text="СТАТУС ПРОФИЛЯ" FontSize="11"
+                                           Foreground="#929AAC" FontWeight="Bold"/>
+                                <TextBlock Text="Minecraft 1.21.11  •  Fabric Loader ≥ 0.18.2  •  Java 21+"
+                                           Margin="0,9,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="Проверка и автоматическая установка модов появятся на следующем этапе."
+                                           Foreground="#929AAC" FontSize="11"
+                                           TextWrapping="Wrap" Margin="0,7,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- VERSIONS -->
+                <ScrollViewer x:Name="VersionsPage" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Игровой профиль" FontSize="25"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Сейчас проект нацелен на одну проверенную сборку."
+                                   Foreground="#929AAC" Margin="0,8,0,18"/>
+                        <Border Style="{StaticResource Panel}">
+                            <StackPanel>
+                                <TextBlock Text="Minecraft 1.21.11 + Fabric"
+                                           FontSize="18" FontWeight="SemiBold"/>
+                                <TextBlock Text="Java 21+  •  Fabric Loader 0.18.2+"
+                                           Foreground="#929AAC" Margin="0,8,0,0"/>
+                                <TextBlock Text="Meteor Client 1.21.11-82"
+                                           Margin="0,12,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- MODS -->
+                <ScrollViewer x:Name="ModsPage" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Встроенные моды" FontSize="25"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Эти компоненты закреплены за профилем и не должны удаляться пользователем."
+                                   Foreground="#929AAC" TextWrapping="Wrap"
+                                   Margin="0,8,0,18"/>
+                        <Border Style="{StaticResource Panel}">
+                            <StackPanel>
+                                <TextBlock Text="Meteor Client" FontSize="17"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="1.21.11-82  •  GPL-3.0"
+                                           Foreground="#929AAC" Margin="0,5,0,16"/>
+                                <TextBlock Text="Fabric API" FontSize="17"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="0.141.6+1.21.11  •  Apache-2.0"
+                                           Foreground="#929AAC" Margin="0,5,0,16"/>
+                                <TextBlock Text="Baritone" FontSize="17"
+                                           FontWeight="SemiBold"/>
+                                <TextBlock Text="1.15.0-4-g67ba6869  •  LGPL-3.0"
+                                           Foreground="#929AAC" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ACCOUNT -->
+                <ScrollViewer x:Name="AccountPage" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Аккаунт" FontSize="25"
+                                   FontWeight="Bold"/>
+                        <Border Style="{StaticResource Panel}" Margin="0,18,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Microsoft account"
+                                           FontSize="18" FontWeight="SemiBold"/>
+                                <TextBlock Text="Авторизация через Microsoft будет подключена перед реализацией запуска игры."
+                                           Foreground="#929AAC" TextWrapping="Wrap"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- SETTINGS -->
+                <ScrollViewer x:Name="SettingsPage" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Настройки" FontSize="25"
+                                   FontWeight="Bold"/>
+                        <Border Style="{StaticResource Panel}" Margin="0,18,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Параметры запуска"
+                                           FontSize="18" FontWeight="SemiBold"/>
+                                <TextBlock Text="Выделение оперативной памяти, путь к Java и папка игры будут доступны после подключения игрового ядра."
+                                           Foreground="#929AAC" TextWrapping="Wrap"
+                                           Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <Grid Grid.Row="2">
+                <TextBlock Text="FLAME METEOR LAUNCHER  •  v0.1.0"
+                           FontSize="10" Foreground="#636D7E"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Независимый проект"
+                           FontSize="10" Foreground="#636D7E"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
