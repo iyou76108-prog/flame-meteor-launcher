@@ -33,16 +33,37 @@ public sealed class AuthenticationService : IDisposable
             .WithAuthority("https://login.microsoftonline.com/consumers")
             .Build();
 
-        var microsoftResult = await application
-            .AcquireTokenWithDeviceCode(
-                new[] { "XboxLive.signin", "offline_access" },
-                async deviceCode =>
-                {
-                    await showDeviceCode(deviceCode.Message);
-                })
-            .ExecuteAsync(cancellationToken);
+        // MSAL tokens are cached as an encrypted blob protected by Windows DPAPI
+        // for the current Windows user. No credentials are stored in plain text.
+        var cache = new MsalTokenCache();
+        cache.Register(application.UserTokenCache);
 
-        var xboxResponse = await PostJsonAsync(
+        var scopes = new[] { "XboxLive.signin", "offline_access" };
+        AuthenticationResult microsoftResult;
+        var accounts = await application.GetAccountsAsync();
+        var cachedAccount = accounts.FirstOrDefault();
+
+        if (cachedAccount is not null)
+        {
+            try
+            {
+                microsoftResult = await application
+                    .AcquireTokenSilent(scopes, cachedAccount)
+                    .ExecuteAsync(cancellationToken);
+            }
+            catch (MsalUiRequiredException)
+            {
+                microsoftResult = await AcquireWithDeviceCodeAsync(
+                    application, scopes, showDeviceCode, cancellationToken);
+            }
+        }
+        else
+        {
+            microsoftResult = await AcquireWithDeviceCodeAsync(
+                application, scopes, showDeviceCode, cancellationToken);
+        }
+
+        using var xboxResponse = await PostJsonAsync(
             "https://user.auth.xboxlive.com/user/authenticate",
             new
             {
@@ -63,7 +84,7 @@ public sealed class AuthenticationService : IDisposable
         var userHash = RequiredString(xboxClaims, "uhs");
         var xboxUserId = OptionalString(xboxClaims, "xid") ?? "";
 
-        var xstsResponse = await PostJsonAsync(
+        using var xstsResponse = await PostJsonAsync(
             "https://xsts.auth.xboxlive.com/xsts/authorize",
             new
             {
@@ -83,7 +104,7 @@ public sealed class AuthenticationService : IDisposable
         userHash = OptionalString(xstsClaims, "uhs") ?? userHash;
         xboxUserId = OptionalString(xstsClaims, "xid") ?? xboxUserId;
 
-        var minecraftResponse = await PostJsonAsync(
+        using var minecraftResponse = await PostJsonAsync(
             "https://api.minecraftservices.com/authentication/login_with_xbox",
             new
             {
@@ -138,6 +159,28 @@ public sealed class AuthenticationService : IDisposable
             minecraftAccessToken,
             xboxUserId,
             DateTimeOffset.UtcNow.AddSeconds(Math.Max(60, expiresIn)));
+    }
+
+    private async Task<AuthenticationResult> AcquireWithDeviceCodeAsync(
+        IPublicClientApplication application,
+        IEnumerable<string> scopes,
+        Func<string, Task> showDeviceCode,
+        CancellationToken cancellationToken)
+    {
+        return await application
+            .AcquireTokenWithDeviceCode(
+                scopes,
+                async deviceCode => await showDeviceCode(deviceCode.Message))
+            .ExecuteAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// Clears the local encrypted MSAL cache for this Windows user.
+    /// This signs out locally; it does not revoke the Microsoft account itself.
+    /// </summary>
+    public void ClearCachedSignIn()
+    {
+        new MsalTokenCache().Clear();
     }
 
     private async Task<JsonDocument> PostJsonAsync(
