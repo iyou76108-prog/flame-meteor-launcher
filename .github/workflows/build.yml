@@ -50,9 +50,10 @@ jobs:
       - name: Build Windows installer
         shell: pwsh
         run: |
+          New-Item -ItemType Directory -Path .\installer-output -Force | Out-Null
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
-          & $iscc /DMyAppVersion=${{ steps.app_version.outputs.version }} .\installer\FlameMeteorLauncher.iss
+          & $iscc /O.\installer-output /DMyAppVersion=${{ steps.app_version.outputs.version }} .\installer\FlameMeteorLauncher.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload Windows build artifacts
