@@ -57,6 +57,7 @@ public sealed class MinecraftLaunchService
             ["$" + "{launcher_name}"] = "FlameMeteorLauncher",
             ["$" + "{launcher_version}"] = "0.1.0",
             ["$" + "{library_directory}"] = Path.Combine(profile.GameDirectory, "libraries"),
+            ["$" + "{path}"] = profile.LoggingConfigPath ?? "",
             ["$" + "{classpath}"] = classpath,
             ["$" + "{classpath_separator}"] = Path.PathSeparator.ToString()
         };
@@ -85,6 +86,15 @@ public sealed class MinecraftLaunchService
         startInfo.ArgumentList.Add("-Xmx" + Math.Clamp(memoryMb, 2048, 32768) + "M");
         foreach (var argument in metadataJvmArguments)
             startInfo.ArgumentList.Add(argument);
+
+        if (vanilla.RootElement.TryGetProperty("logging", out var logging) &&
+            logging.TryGetProperty("client", out var clientLogging) &&
+            clientLogging.TryGetProperty("argument", out var loggingArgument) &&
+            loggingArgument.ValueKind == JsonValueKind.String)
+        {
+            startInfo.ArgumentList.Add(ReplaceVariables(
+                loggingArgument.GetString()!, variables));
+        }
 
         if (!startInfo.ArgumentList.Any(value => value is "-cp" or "-classpath"))
         {
