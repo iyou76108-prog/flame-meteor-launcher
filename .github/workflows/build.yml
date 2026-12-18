@@ -1,10 +1,15 @@
-name: Build Flame Meteor Launcher
+name: Build and release Flame Meteor Launcher
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -20,3 +25,25 @@ jobs:
 
       - name: Build WPF launcher
         run: dotnet build .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release
+
+      - name: Publish self-contained Windows x64 app
+        run: dotnet publish .\src\FlameMeteorLauncher.App\FlameMeteorLauncher.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true --output .\publish
+
+      - name: Package portable launcher
+        shell: pwsh
+        run: Compress-Archive -Path .\publish\* -DestinationPath .\FlameMeteorLauncher-win-x64.zip -Force
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlameMeteorLauncher-win-x64
+          path: .\FlameMeteorLauncher-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: .\FlameMeteorLauncher-win-x64.zip
